@@ -625,8 +625,12 @@ func parseServiceLink(decoder *netex.Decoder, start xml.StartElement, emit netex
 			case "ToPointRef":
 				fields["to_point_ref"] = getAttr(t, "ref")
 				skipElement(decoder)
+			case "LineString":
+				parseLineString(decoder, t, fields)
+			case "projections":
+				parseProjections(decoder, fields)
 			default:
-				skipElement(decoder) // skip gml:LineString etc.
+				skipElement(decoder)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "ServiceLink" {
@@ -1061,6 +1065,90 @@ func parseTrainNumber(decoder *netex.Decoder, start xml.StartElement, emit netex
 		case xml.EndElement:
 			if t.Name.Local == "TrainNumber" {
 				emit(netex.Entity{Type: "TrainNumber", Fields: fields})
+				return nil
+			}
+		}
+	}
+}
+
+// parseProjections finds the gml:LineString inside projections, looking
+// through LinkSequenceProjection. A link with several projections keeps the
+// first LineString.
+func parseProjections(decoder *netex.Decoder, fields map[string]string) {
+	for {
+		tok, err := decoder.Token()
+		if err != nil {
+			return
+		}
+		switch t := tok.(type) {
+		case xml.StartElement:
+			switch t.Name.Local {
+			case "LinkSequenceProjection":
+			case "LineString":
+				if _, done := fields[netex.FieldGeometryPosList]; done {
+					skipElement(decoder)
+				} else {
+					parseLineString(decoder, t, fields)
+				}
+			default:
+				skipElement(decoder)
+			}
+		case xml.EndElement:
+			if t.Name.Local == "projections" {
+				return
+			}
+		}
+	}
+}
+
+// --- Parking ---
+
+func parseParking(decoder *netex.Decoder, start xml.StartElement, emit netex.EntityHandler) error {
+	if !decoder.Wants("Parking") {
+		return decoder.Skip()
+	}
+	fields := parseGenericAttrs(start)
+	for {
+		tok, err := decoder.Token()
+		if err != nil {
+			return err
+		}
+		switch t := tok.(type) {
+		case xml.StartElement:
+			switch t.Name.Local {
+			case "Name":
+				fields["name_lang"] = getAttr(t, "lang")
+				fields["name"] = readText(decoder)
+			case "ShortName":
+				fields["short_name"] = readText(decoder)
+			case "PrivateCode":
+				fields["private_code"] = readText(decoder)
+			case "PublicCode":
+				fields["public_code"] = readText(decoder)
+			case "Centroid":
+				parseCentroid(decoder, fields)
+			case "ParkingType":
+				fields["parking_type"] = readText(decoder)
+			case "ParkingVehicleTypes":
+				fields["parking_vehicle_types"] = readText(decoder)
+			case "ParkingLayout":
+				fields["parking_layout"] = readText(decoder)
+			case "TotalCapacity":
+				fields["total_capacity"] = readText(decoder)
+			case "PrincipalCapacity":
+				fields["principal_capacity"] = readText(decoder)
+			case "parkingProperties", "ParkingProperties":
+				// ParkingVehicleTypes and TotalCapacity may sit one level down.
+			case "ValidBetween":
+				parseValidBetween(decoder, fields)
+			case "keyList":
+				parseKeyList(decoder, fields)
+			default:
+				skipElement(decoder)
+			}
+		case xml.EndElement:
+			if t.Name.Local == "Parking" {
+				emit(netex.Entity{Type: "Parking", Fields: fields})
 				return nil
 			}
 		}

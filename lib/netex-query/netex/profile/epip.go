@@ -33,6 +33,7 @@ func (p *EPIPProfile) EntityParsers() map[string]netex.EntityParserFunc {
 		"Operator":                 parseOperator,
 		"VehicleType":              parseVehicleType,
 		"StopPlace":                parseStopPlace,
+		"Parking":                  parseParking,
 		"ScheduledStopPoint":       parseScheduledStopPoint,
 		"Direction":                parseDirection,
 		"Route":                    parseRoute,
@@ -55,6 +56,17 @@ func (p *EPIPProfile) EntityParsers() map[string]netex.EntityParserFunc {
 
 func (p *EPIPProfile) Tables() []netex.TableDef {
 	return []netex.TableDef{
+		{EntityType: netex.EntityTypeFrame, FileName: "frames.csv", Columns: []netex.Column{
+			{Header: "id", Field: "id"}, {Header: "version", Field: "version"},
+			{Header: "frame_type", Field: "frame_type"}, {Header: "parent_id", Field: "parent_id"},
+			{Header: "type_of_frame_ref", Field: "type_of_frame_ref"},
+			{Header: "valid_between_from", Field: "valid_between_from"},
+			{Header: "valid_between_to", Field: "valid_between_to"},
+			{Header: "condition_count", Field: "condition_count"},
+			{Header: "condition_0_type", Field: "condition_0_type"},
+			{Header: "condition_0_from", Field: "condition_0_from"},
+			{Header: "condition_0_to", Field: "condition_0_to"},
+		}},
 		{EntityType: "Authority", FileName: "authorities.csv", Columns: []netex.Column{
 			{"id", "id"}, {"version", "version"}, {"name", "name"}, {"name_lang", "name_lang"},
 			{"short_name", "short_name"}, {"public_code", "public_code"}, {"organisation_type", "organisation_type"},
@@ -73,6 +85,18 @@ func (p *EPIPProfile) Tables() []netex.TableDef {
 			{"longitude", "longitude"}, {"latitude", "latitude"},
 			{"transport_mode", "transport_mode"}, {"stop_place_type", "stop_place_type"},
 			{"topographic_place_ref", "topographic_place_ref"},
+		}},
+		{EntityType: "Parking", FileName: "parkings.csv", Columns: []netex.Column{
+			{Header: "id", Field: "id"}, {Header: "version", Field: "version"},
+			{Header: "name", Field: "name"}, {Header: "name_lang", Field: "name_lang"},
+			{Header: "short_name", Field: "short_name"}, {Header: "private_code", Field: "private_code"},
+			{Header: "public_code", Field: "public_code"},
+			{Header: "longitude", Field: "longitude"}, {Header: "latitude", Field: "latitude"},
+			{Header: "parking_type", Field: "parking_type"},
+			{Header: "parking_vehicle_types", Field: "parking_vehicle_types"},
+			{Header: "parking_layout", Field: "parking_layout"},
+			{Header: "total_capacity", Field: "total_capacity"},
+			{Header: "principal_capacity", Field: "principal_capacity"},
 		}},
 		{EntityType: "Quay", FileName: "quays.csv", Columns: []netex.Column{
 			{"id", "id"}, {"version", "version"}, {"stop_place_id", "stop_place_id"},
@@ -121,6 +145,10 @@ func (p *EPIPProfile) Tables() []netex.TableDef {
 		{EntityType: "ServiceLink", FileName: "service_links.csv", Columns: []netex.Column{
 			{"id", "id"}, {"version", "version"}, {"distance", "distance"},
 			{"from_point_ref", "from_point_ref"}, {"to_point_ref", "to_point_ref"},
+			{Header: netex.FieldGeometrySRSName, Field: netex.FieldGeometrySRSName},
+			{Header: netex.FieldGeometrySRSDimension, Field: netex.FieldGeometrySRSDimension},
+			{Header: netex.FieldGeometryAxisLabels, Field: netex.FieldGeometryAxisLabels},
+			{Header: netex.FieldGeometryPosList, Field: netex.FieldGeometryPosList},
 		}},
 		{EntityType: "SiteConnection", FileName: "connections.csv", Columns: []netex.Column{
 			{"id", "id"}, {"version", "version"}, {"default_duration", "default_duration"},

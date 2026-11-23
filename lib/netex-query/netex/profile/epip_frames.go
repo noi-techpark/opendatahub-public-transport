@@ -43,7 +43,7 @@ func parseResourceFrame(
 	}
 }
 
-// parseSiteFrame handles the SiteFrame: stopPlaces (+ nested quays).
+// parseSiteFrame handles the SiteFrame: stopPlaces (+ nested quays) and parkings.
 func parseSiteFrame(
 	decoder *netex.Decoder, start xml.StartElement,
 	parsers map[string]netex.EntityParserFunc, emit netex.EntityHandler,
@@ -57,7 +57,15 @@ func parseSiteFrame(
 		case xml.StartElement:
 			switch t.Name.Local {
 			case "stopPlaces":
-				if err := ParseCollection(decoder, "StopPlace", parsers, emit); err != nil {
+				if !decoder.Wants("StopPlace") && !decoder.Wants("Quay") {
+					skipElement(decoder)
+				} else if err := ParseCollection(decoder, "StopPlace", parsers, emit); err != nil {
+					return err
+				}
+			case "parkings":
+				if !decoder.Wants("Parking") {
+					skipElement(decoder)
+				} else if err := ParseCollection(decoder, "Parking", parsers, emit); err != nil {
 					return err
 				}
 			default:
@@ -106,7 +114,9 @@ func parseServiceFrame(
 					return err
 				}
 			case "serviceLinks":
-				if err := ParseCollection(decoder, "ServiceLink", parsers, emit); err != nil {
+				if !decoder.Wants("ServiceLink") {
+					skipElement(decoder)
+				} else if err := ParseCollection(decoder, "ServiceLink", parsers, emit); err != nil {
 					return err
 				}
 			case "connections":

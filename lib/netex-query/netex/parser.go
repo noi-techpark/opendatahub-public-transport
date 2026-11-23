@@ -6,9 +6,14 @@ package netex
 
 import (
 	"encoding/xml"
+	"errors"
 	"fmt"
 	"io"
 )
+
+// ErrNoPublicationDelivery is returned by Parse when the input has no
+// PublicationDelivery element.
+var ErrNoPublicationDelivery = errors.New("netex: no PublicationDelivery element")
 
 // ParseOption configures Parse.
 type ParseOption func(*Decoder)
@@ -20,7 +25,16 @@ func WithTypes(accepts func(entityType string) bool) ParseOption {
 	return func(d *Decoder) { d.accepts = accepts }
 }
 
-// Parse reads a NeTEx XML from r, using the given profile to drive parsing and emitting entities.
+// Parse reads a NeTEx XML from r, using the given profile to drive parsing and
+// emitting entities.
+//
+// Frames are taken from PublicationDelivery > dataObjects, which may hold any
+// number of frames in sequence: CompositeFrames, whose nested frames sit in
+// frames and may be composites themselves, and plain frames such as a
+// ServiceFrame or SiteFrame without a composite. Every frame, composite or
+// not, is first reported as a "Frame" entity (see FrameFields), then handed to
+// the profile's frame parser by element name. Frames the profile does not know
+// are skipped without being parsed.
 func Parse(r io.Reader, prof Profile, emit EntityHandler, opts ...ParseOption) error {
 	decoder := NewDecoder(r)
 	for _, opt := range opts {
@@ -34,69 +48,109 @@ func Parse(r io.Reader, prof Profile, emit EntityHandler, opts ...ParseOption) e
 			}
 		}
 	}
-
-	frameParsers := prof.FrameParsers()
-	entityParsers := prof.EntityParsers()
-
-	// Navigate into: PublicationDelivery > dataObjects > CompositeFrame > frames
-	if err := navigateToFrames(decoder); err != nil {
-		return fmt.Errorf("navigate to frames: %w", err)
+	p := &parser{
+		decoder:       decoder,
+		frameParsers:  prof.FrameParsers(),
+		entityParsers: prof.EntityParsers(),
+		emit:          emit,
 	}
+	return p.document()
+}
 
-	// Dispatch each frame to the profile's frame parser
+type parser struct {
+	decoder       *Decoder
+	frameParsers  map[string]FrameParserFunc
+	entityParsers map[string]EntityParserFunc
+	emit          EntityHandler
+}
+
+// document finds PublicationDelivery, skipping anything before it.
+func (p *parser) document() error {
 	for {
-		tok, err := decoder.Token()
+		tok, err := p.decoder.Token()
 		if err == io.EOF {
-			return nil
+			return ErrNoPublicationDelivery
 		}
 		if err != nil {
-			return fmt.Errorf("reading frame: %w", err)
+			return fmt.Errorf("looking for PublicationDelivery: %w", err)
 		}
-
 		start, ok := tok.(xml.StartElement)
 		if !ok {
-			// EndElement for </frames> or </CompositeFrame> — we're done
-			if _, isEnd := tok.(xml.EndElement); isEnd {
-				return nil
+			continue
+		}
+		if start.Name.Local != "PublicationDelivery" {
+			if err := p.decoder.Skip(); err != nil {
+				return fmt.Errorf("skip %s: %w", start.Name.Local, err)
 			}
 			continue
 		}
+		return p.children("PublicationDelivery", func(child xml.StartElement) error {
+			if child.Name.Local == "dataObjects" {
+				return p.frames("")
+			}
+			return p.decoder.Skip()
+		})
+	}
+}
 
-		frameName := start.Name.Local
-		if fp, ok := frameParsers[frameName]; ok {
-			if err := fp(decoder, start, entityParsers, emit); err != nil {
-				return fmt.Errorf("frame %s: %w", frameName, err)
+// children calls visit for each child element of the element just opened,
+// until its end tag.
+func (p *parser) children(name string, visit func(xml.StartElement) error) error {
+	for {
+		tok, err := p.decoder.Token()
+		if err != nil {
+			return fmt.Errorf("reading %s: %w", name, err)
+		}
+		switch t := tok.(type) {
+		case xml.StartElement:
+			if err := visit(t); err != nil {
+				return err
 			}
-		} else {
-			// Unknown frame — skip entirely
-			if err := decoder.Skip(); err != nil {
-				return fmt.Errorf("skip frame %s: %w", frameName, err)
-			}
+		case xml.EndElement:
+			return nil
 		}
 	}
 }
 
-// navigateToFrames positions the decoder at the <frames> element inside
-// PublicationDelivery > dataObjects > CompositeFrame.
-func navigateToFrames(decoder *Decoder) error {
-	path := []string{"PublicationDelivery", "dataObjects", "CompositeFrame", "frames"}
-	idx := 0
+// frames parses the frames of a dataObjects or frames element.
+func (p *parser) frames(parentID string) error {
+	return p.children("frames", func(frame xml.StartElement) error {
+		return p.frame(frame, parentID)
+	})
+}
 
-	for idx < len(path) {
-		tok, err := decoder.Token()
-		if err != nil {
-			return fmt.Errorf("looking for %s: %w", path[idx], err)
-		}
-		if start, ok := tok.(xml.StartElement); ok {
-			if start.Name.Local == path[idx] {
-				idx++
-			} else {
-				// Skip elements we're not interested in at this level
-				if err := decoder.Skip(); err != nil {
-					return fmt.Errorf("skip %s: %w", start.Name.Local, err)
-				}
+func (p *parser) frame(start xml.StartElement, parentID string) error {
+	name := start.Name.Local
+	id, headerRead, err := p.reportFrame(start, parentID)
+	if err != nil {
+		return fmt.Errorf("frame %s: %w", name, err)
+	}
+	if name == "CompositeFrame" {
+		return p.children(name, func(child xml.StartElement) error {
+			if child.Name.Local == "frames" {
+				return p.frames(id)
 			}
-		}
+			return p.decoder.Skip()
+		})
+	}
+	fp, ok := p.frameParsers[name]
+	if !ok {
+		return p.skipFrame(name, headerRead)
+	}
+	if err := fp(p.decoder, start, p.entityParsers, p.emit); err != nil {
+		return fmt.Errorf("frame %s: %w", name, err)
+	}
+	return nil
+}
+
+// skipFrame skips a frame, or what is left of it once its header was read.
+func (p *parser) skipFrame(name string, headerRead bool) error {
+	if !headerRead {
+		return p.decoder.Skip()
+	}
+	err := p.children(name, func(xml.StartElement) error { return p.decoder.Skip() })
+	if err != nil {
+		return fmt.Errorf("skip frame %s: %w", name, err)
 	}
 	return nil
 }

@@ -55,6 +55,8 @@ func csvFileToEntityType(filename string) string {
 		"routes":               "Route",
 		"lines":                "Line",
 		"stop_places":          "StopPlace",
+		"parkings":             "Parking",
+		"frames":               "Frame",
 		"quays":                "Quay",
 		"scheduled_stop_points": "ScheduledStopPoint",
 		"authorities":          "Authority",

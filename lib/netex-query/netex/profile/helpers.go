@@ -242,3 +242,60 @@ func ParseCollectionAny(decoder *netex.Decoder,
 		}
 	}
 }
+
+// parseLineString reads a gml:LineString into the geometry fields of an
+// entity. srsDimension and axisLabels (or axisLabel) on posList win over the
+// ones on the LineString. gml:pos children are joined into one position list.
+// A LineString without coordinates leaves the entity untouched.
+func parseLineString(decoder *netex.Decoder, start xml.StartElement, fields map[string]string) {
+	srsName := getAttr(start, "srsName")
+	dimension := getAttr(start, "srsDimension")
+	labels := axisLabels(start)
+	var pos []string
+loop:
+	for {
+		tok, err := decoder.Token()
+		if err != nil {
+			break
+		}
+		switch t := tok.(type) {
+		case xml.StartElement:
+			switch t.Name.Local {
+			case "posList", "pos":
+				if v := getAttr(t, "srsDimension"); v != "" {
+					dimension = v
+				}
+				if v := axisLabels(t); v != "" {
+					labels = v
+				}
+				pos = append(pos, readText(decoder))
+			default:
+				skipElement(decoder)
+			}
+		case xml.EndElement:
+			if t.Name.Local == "LineString" {
+				break loop
+			}
+		}
+	}
+	if len(pos) == 0 {
+		return
+	}
+	fields[netex.FieldGeometryPosList] = strings.Join(pos, " ")
+	setIfNotEmpty(fields, netex.FieldGeometrySRSName, srsName)
+	setIfNotEmpty(fields, netex.FieldGeometrySRSDimension, dimension)
+	setIfNotEmpty(fields, netex.FieldGeometryAxisLabels, labels)
+}
+
+func setIfNotEmpty(fields map[string]string, key, value string) {
+	if value != "" {
+		fields[key] = value
+	}
+}
+
+func axisLabels(start xml.StartElement) string {
+	if v := getAttr(start, "axisLabels"); v != "" {
+		return v
+	}
+	return getAttr(start, "axisLabel")
+}

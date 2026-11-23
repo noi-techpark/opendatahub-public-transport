@@ -19,6 +19,7 @@ type Decoder struct {
 	*xml.Decoder
 	src     *rawReader
 	accepts func(entityType string) bool
+	pending xml.Token
 }
 
 // NewDecoder returns a Decoder reading from r that accepts every entity type.
@@ -33,6 +34,22 @@ func NewDecoder(r io.Reader) *Decoder {
 // to skip subtrees that would only produce unrequested entities.
 func (d *Decoder) Wants(entityType string) bool {
 	return d.accepts == nil || d.accepts(entityType)
+}
+
+// Token returns the next token, first handing back one given to unread.
+func (d *Decoder) Token() (xml.Token, error) {
+	if d.pending != nil {
+		tok := d.pending
+		d.pending = nil
+		return tok, nil
+	}
+	return d.Decoder.Token()
+}
+
+// unread makes the next Token return tok again. Only a StartElement or
+// EndElement just returned by Token may be given back, and only once.
+func (d *Decoder) unread(tok xml.Token) {
+	d.pending = xml.CopyToken(tok)
 }
 
 // Skip consumes the element whose StartElement Token just returned, up to and
