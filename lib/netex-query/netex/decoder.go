@@ -20,6 +20,9 @@ type Decoder struct {
 	src     *rawReader
 	accepts func(entityType string) bool
 	pending xml.Token
+
+	allFields bool
+	snake     map[string]string
 }
 
 // NewDecoder returns a Decoder reading from r that accepts every entity type.

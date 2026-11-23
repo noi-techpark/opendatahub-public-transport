@@ -1,0 +1,765 @@
+{
+  "epip": [
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "CompositeFrame",
+        "id": "cf1",
+        "valid_between_from": "2026-01-01T00:00:00",
+        "valid_between_to": "2026-12-31T00:00:00",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "ResourceFrame",
+        "id": "rf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Authority",
+      "Fields": {
+        "created": "2026-01-01T00:00:00",
+        "id": "auth1",
+        "legal_name": "Authority Ltd",
+        "name": "Authority",
+        "name_lang": "en",
+        "organisation_type": "authority",
+        "public_code": "AUTH",
+        "short_name": "A",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Operator",
+      "Fields": {
+        "id": "op1",
+        "key:codice": "X1",
+        "name": "Operator",
+        "name_lang": "",
+        "public_code": "OP",
+        "valid_between_from": "2026-01-01",
+        "valid_between_to": "2026-12-31",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "VehicleType",
+      "Fields": {
+        "has_lift_or_ramp": "true",
+        "id": "vt1",
+        "length": "12",
+        "low_floor": "true",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "SiteFrame",
+        "id": "sf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Quay",
+      "Fields": {
+        "id": "q1",
+        "latitude": "46.491",
+        "longitude": "11.351",
+        "name": "Platform 1",
+        "name_lang": "",
+        "private_code": "Q1",
+        "public_code": "1A",
+        "quay_type": "busStop",
+        "stop_place_id": "sp1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "StopPlace",
+      "Fields": {
+        "id": "sp1",
+        "key:k": "v",
+        "latitude": "46.49",
+        "longitude": "11.35",
+        "modification": "new",
+        "name": "Bolzano",
+        "name_lang": "it",
+        "private_code": "P1",
+        "public_code": "1",
+        "short_name": "BZ",
+        "stop_place_type": "busStation",
+        "topographic_place_ref": "tp1",
+        "transport_mode": "bus",
+        "valid_between_from": "2026-01-01",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Parking",
+      "Fields": {
+        "id": "pk1",
+        "latitude": "46.5",
+        "longitude": "11.4",
+        "name": "Garage",
+        "name_lang": "",
+        "parking_type": "parkAndRide",
+        "parking_vehicle_types": "car",
+        "public_code": "G",
+        "total_capacity": "120",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "ServiceFrame",
+        "id": "svf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Direction",
+      "Fields": {
+        "direction_type": "outbound",
+        "id": "d1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "PointOnRoute",
+      "Fields": {
+        "id": "por1",
+        "order": "1",
+        "route_id": "r1",
+        "scheduled_stop_point_ref": "ssp1"
+      }
+    },
+    {
+      "Type": "Route",
+      "Fields": {
+        "direction_ref": "d1",
+        "direction_type": "outbound",
+        "id": "r1",
+        "inverse_route_ref": "r2",
+        "line_ref": "l1",
+        "name": "Route 1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Line",
+      "Fields": {
+        "authority_ref": "auth1",
+        "description": "Descr",
+        "id": "l1",
+        "key:route_id": "240",
+        "monitored": "true",
+        "name": "Linea 1",
+        "name_lang": "it",
+        "operator_ref": "op1",
+        "private_code": "L1",
+        "public_code": "1",
+        "responsibility_set_ref": "rs1",
+        "short_name": "1",
+        "transport_mode": "bus",
+        "transport_submode": "localBus",
+        "type_of_line_ref": "tol",
+        "url": "https://line.example",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "DestinationDisplay",
+      "Fields": {
+        "front_text": "Merano",
+        "id": "dd1",
+        "side_text": "Meran",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "ScheduledStopPoint",
+      "Fields": {
+        "id": "ssp1",
+        "latitude": "46.1",
+        "longitude": "11.1",
+        "name": "Fermata",
+        "name_lang": "it",
+        "short_name": "F",
+        "valid_between_from": "2026-01-01",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "ServiceLink",
+      "Fields": {
+        "distance": "403",
+        "from_point_ref": "ssp1",
+        "geometry_pos_list": "11.1 46.1 11.2 46.2",
+        "id": "sl1",
+        "to_point_ref": "ssp2",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "SiteConnection",
+      "Fields": {
+        "both_ways": "true",
+        "default_duration": "PT5M",
+        "from_stop_place_ref": "sp1",
+        "id": "c1",
+        "to_quay_ref": "q1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "SiteConnection",
+      "Fields": {
+        "default_duration": "PT3M",
+        "id": "c2",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "PassengerStopAssignment",
+      "Fields": {
+        "id": "psa1",
+        "order": "1",
+        "quay_ref": "q1",
+        "scheduled_stop_point_ref": "ssp1",
+        "stop_place_ref": "sp1"
+      }
+    },
+    {
+      "Type": "StopPointInJourneyPattern",
+      "Fields": {
+        "destination_display_ref": "dd1",
+        "for_alighting": "false",
+        "for_boarding": "true",
+        "id": "spijp1",
+        "journey_pattern_id": "jp1",
+        "order": "1",
+        "request_stop": "false",
+        "scheduled_stop_point_ref": "ssp1"
+      }
+    },
+    {
+      "Type": "ServiceJourneyPattern",
+      "Fields": {
+        "id": "jp1",
+        "name": "JP",
+        "route_ref": "r1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Notice",
+      "Fields": {
+        "id": "n1",
+        "text": "Avviso",
+        "text_lang": "it",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "ServiceCalendarFrame",
+        "id": "scf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "DayType",
+      "Fields": {
+        "id": "dt1",
+        "name": "Weekday",
+        "name_lang": "",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "UicOperatingPeriod",
+      "Fields": {
+        "from_date": "2026-01-01",
+        "id": "uop1",
+        "to_date": "2026-01-03",
+        "valid_day_bits": "101",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "DayTypeAssignment",
+      "Fields": {
+        "day_type_ref": "dt1",
+        "id": "dta1",
+        "operating_period_ref": "uop1",
+        "order": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "TimetableFrame",
+        "id": "tf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "TimetabledPassingTime",
+      "Fields": {
+        "arrival_time": "08:00:00",
+        "departure_day_offset": "1",
+        "departure_time": "08:01:00",
+        "id": "tpt1",
+        "order": "1",
+        "service_journey_id": "sj1",
+        "stop_point_in_jp_ref": "spijp1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "ServiceJourney",
+      "Fields": {
+        "day_type_ref": "dt1",
+        "departure_time": "08:00:00",
+        "distance": "10",
+        "id": "sj1",
+        "journey_pattern_ref": "jp1",
+        "line_ref": "l1",
+        "name": "SJ",
+        "operator_ref": "op1",
+        "train_number_ref": "tn1",
+        "transport_mode": "bus",
+        "transport_submode": "localBus",
+        "vehicle_type_ref": "vt1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "TrainNumber",
+      "Fields": {
+        "for_advertisement": "1234",
+        "id": "tn1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "GeneralFrame",
+        "id": "gf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    }
+  ],
+  "it-l2": [
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "CompositeFrame",
+        "id": "cf1",
+        "valid_between_from": "2026-01-01T00:00:00",
+        "valid_between_to": "2026-12-31T00:00:00",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "ResourceFrame",
+        "id": "rf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Authority",
+      "Fields": {
+        "created": "2026-01-01T00:00:00",
+        "id": "auth1",
+        "legal_name": "Authority Ltd",
+        "name": "Authority",
+        "name_lang": "en",
+        "organisation_type": "authority",
+        "public_code": "AUTH",
+        "short_name": "A",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Operator",
+      "Fields": {
+        "company_number": "12345",
+        "id": "op1",
+        "key:codice": "X1",
+        "name": "Operator",
+        "name_lang": "",
+        "public_code": "OP",
+        "trading_name": "Op trading",
+        "valid_between_from": "2026-01-01",
+        "valid_between_to": "2026-12-31",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "VehicleType",
+      "Fields": {
+        "fuel_type": "diesel",
+        "has_lift_or_ramp": "true",
+        "id": "vt1",
+        "length": "12",
+        "low_floor": "true",
+        "name": "Bus",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "SiteFrame",
+        "id": "sf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Quay",
+      "Fields": {
+        "id": "q1",
+        "latitude": "46.491",
+        "longitude": "11.351",
+        "name": "Platform 1",
+        "name_lang": "",
+        "private_code": "Q1",
+        "public_code": "1A",
+        "quay_type": "busStop",
+        "stop_place_id": "sp1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "StopPlace",
+      "Fields": {
+        "id": "sp1",
+        "key:k": "v",
+        "latitude": "46.49",
+        "longitude": "11.35",
+        "modification": "new",
+        "name": "Bolzano",
+        "name_lang": "it",
+        "private_code": "P1",
+        "public_code": "1",
+        "short_name": "BZ",
+        "stop_place_type": "busStation",
+        "topographic_place_ref": "tp1",
+        "transport_mode": "bus",
+        "valid_between_from": "2026-01-01",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Parking",
+      "Fields": {
+        "id": "pk1",
+        "latitude": "46.5",
+        "longitude": "11.4",
+        "name": "Garage",
+        "name_lang": "",
+        "parking_type": "parkAndRide",
+        "parking_vehicle_types": "car",
+        "public_code": "G",
+        "total_capacity": "120",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "ServiceFrame",
+        "id": "svf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Direction",
+      "Fields": {
+        "direction_type": "outbound",
+        "id": "d1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "PointOnRoute",
+      "Fields": {
+        "id": "por1",
+        "order": "1",
+        "route_id": "r1",
+        "scheduled_stop_point_ref": "ssp1"
+      }
+    },
+    {
+      "Type": "Route",
+      "Fields": {
+        "direction_ref": "d1",
+        "direction_type": "outbound",
+        "id": "r1",
+        "inverse_route_ref": "r2",
+        "line_ref": "l1",
+        "name": "Route 1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Line",
+      "Fields": {
+        "authority_ref": "auth1",
+        "description": "Descr",
+        "id": "l1",
+        "key:route_id": "240",
+        "monitored": "true",
+        "name": "Linea 1",
+        "name_lang": "it",
+        "operator_ref": "op1",
+        "private_code": "L1",
+        "public_code": "1",
+        "responsibility_set_ref": "rs1",
+        "short_name": "1",
+        "transport_mode": "bus",
+        "transport_submode": "localBus",
+        "type_of_line_ref": "tol",
+        "url": "https://line.example",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "DestinationDisplay",
+      "Fields": {
+        "front_text": "Merano",
+        "id": "dd1",
+        "side_text": "Meran",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "ScheduledStopPoint",
+      "Fields": {
+        "id": "ssp1",
+        "latitude": "46.1",
+        "longitude": "11.1",
+        "name": "Fermata",
+        "name_lang": "it",
+        "short_name": "F",
+        "valid_between_from": "2026-01-01",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "ServiceLink",
+      "Fields": {
+        "distance": "403",
+        "from_point_ref": "ssp1",
+        "geometry_pos_list": "11.1 46.1 11.2 46.2",
+        "id": "sl1",
+        "to_point_ref": "ssp2",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "SiteConnection",
+      "Fields": {
+        "both_ways": "true",
+        "default_duration": "PT5M",
+        "from_stop_place_ref": "sp1",
+        "id": "c1",
+        "to_quay_ref": "q1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "SiteConnection",
+      "Fields": {
+        "default_duration": "PT3M",
+        "id": "c2",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "PassengerStopAssignment",
+      "Fields": {
+        "id": "psa1",
+        "order": "1",
+        "quay_ref": "q1",
+        "scheduled_stop_point_ref": "ssp1",
+        "stop_place_ref": "sp1"
+      }
+    },
+    {
+      "Type": "StopPointInJourneyPattern",
+      "Fields": {
+        "destination_display_ref": "dd1",
+        "for_alighting": "false",
+        "for_boarding": "true",
+        "id": "spijp1",
+        "journey_pattern_id": "jp1",
+        "order": "1",
+        "request_stop": "false",
+        "scheduled_stop_point_ref": "ssp1"
+      }
+    },
+    {
+      "Type": "ServiceJourneyPattern",
+      "Fields": {
+        "id": "jp1",
+        "name": "JP",
+        "route_ref": "r1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Notice",
+      "Fields": {
+        "id": "n1",
+        "text": "Avviso",
+        "text_lang": "it",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "ServiceCalendarFrame",
+        "id": "scf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "DayType",
+      "Fields": {
+        "description": "mon-fri",
+        "id": "dt1",
+        "name": "Weekday",
+        "name_lang": "",
+        "private_code": "PC",
+        "short_name": "WD",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "UicOperatingPeriod",
+      "Fields": {
+        "from_date": "2026-01-01",
+        "id": "uop1",
+        "to_date": "2026-01-03",
+        "valid_day_bits": "101",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "DayTypeAssignment",
+      "Fields": {
+        "day_type_ref": "dt1",
+        "id": "dta1",
+        "operating_period_ref": "uop1",
+        "order": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "TimetableFrame",
+        "id": "tf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "TimetabledPassingTime",
+      "Fields": {
+        "arrival_time": "08:00:00",
+        "departure_day_offset": "1",
+        "departure_time": "08:01:00",
+        "id": "tpt1",
+        "order": "1",
+        "service_journey_id": "sj1",
+        "stop_point_in_jp_ref": "spijp1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "ServiceJourney",
+      "Fields": {
+        "day_type_ref": "dt1",
+        "departure_time": "08:00:00",
+        "distance": "10",
+        "id": "sj1",
+        "journey_pattern_ref": "jp1",
+        "line_ref": "l1",
+        "name": "SJ",
+        "operator_ref": "op1",
+        "train_number_ref": "tn1",
+        "transport_mode": "bus",
+        "transport_submode": "localBus",
+        "vehicle_type_ref": "vt1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "TrainNumber",
+      "Fields": {
+        "for_advertisement": "1234",
+        "id": "tn1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "Frame",
+      "Fields": {
+        "frame_type": "GeneralFrame",
+        "id": "gf1",
+        "parent_id": "cf1",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "JourneyAccounting",
+      "Fields": {
+        "accounted_object_ref": "sj1",
+        "accounting_code": "c",
+        "accounting_type": "t",
+        "description": "d",
+        "distance": "5",
+        "duration": "PT1H",
+        "id": "ja1",
+        "name": "ja",
+        "organisation_ref": "op1",
+        "partial": "false",
+        "supply_contract_ref": "sc",
+        "version": "1"
+      }
+    },
+    {
+      "Type": "GroupOfOperators",
+      "Fields": {
+        "description": "d",
+        "id": "go1",
+        "name": "g",
+        "private_code": "PC",
+        "short_name": "G",
+        "version": "1"
+      }
+    }
+  ]
+}

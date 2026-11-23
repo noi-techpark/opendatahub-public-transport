@@ -25,7 +25,7 @@ Consequence: **services do not pick up local `lib` changes through their `go.mod
 - `go-siri/siri/` — SIRI Lite JSON codecs for VM (vehicle monitoring), ET (estimated timetable), SE (situation exchange). Handles the SIRI-Lite quirk where a field may be a single object *or* an array. JSON only; XML is stubbed.
 - `go-gtfsrt/gtfsrt/` — GTFS-RT feed model with `Serialize(gtfsrt.FormatProtobuf | gtfsrt.FormatJSON)`. `pb/` holds generated protobuf from `proto/`.
 - `gtfs-query/gtfs/` — in-memory GTFS store + query API (routes/trips/stops/calendar, service-on-date, stop-time matching). CLI: `gtfs-inspect/`.
-- `netex-query/netex/` — streaming NeTEx XML parser with a **pluggable profile system** (`epip`, `it-l2`). Profiles register via `init()` and control both parsing and CSV output — import them for side effects: `_ ".../netex/profile"`. CLI: `netex2csv/`.
+- `netex-query/netex/` — streaming NeTEx XML parser with a **pluggable profile system** (`epip`, `it-l2`). Profiles register via `init()` and control both parsing and CSV output — import them for side effects: `_ ".../netex/profile"`. With `netex.WithAllFields()` entity parsers also keep every simple leaf they have no explicit field for (keys: see `Decoder.CaptureChild`); off by default for memory. CLI: `netex2csv/`.
 
 ## Common commands
 

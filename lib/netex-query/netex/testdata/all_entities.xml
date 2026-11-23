@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:gml="http://www.opengis.net/gml/3.2" version="1.10">
+  <PublicationTimestamp>2026-11-23T00:47:55+01:00</PublicationTimestamp>
+  <dataObjects>
+    <CompositeFrame id="cf1" version="1">
+      <ValidBetween><FromDate>2026-01-01T00:00:00</FromDate><ToDate>2026-12-31T00:00:00</ToDate></ValidBetween>
+      <frames>
+        <ResourceFrame id="rf1" version="1">
+          <organisations>
+            <Authority id="auth1" version="1" created="2026-01-01T00:00:00">
+              <Name lang="en">Authority</Name>
+              <ShortName>A</ShortName>
+              <LegalName>Authority Ltd</LegalName>
+              <PublicCode>AUTH</PublicCode>
+              <OrganisationType>authority</OrganisationType>
+              <ContactDetails><Phone>+39 0471 000000</Phone><Url>https://authority.example</Url></ContactDetails>
+              <Extensions><Region>BZ</Region></Extensions>
+            </Authority>
+            <Operator id="op1" version="1">
+              <Name>Operator</Name>
+              <PublicCode>OP</PublicCode>
+              <CompanyNumber>12345</CompanyNumber>
+              <TradingName>Op trading</TradingName>
+              <keyList><KeyValue><Key>codice</Key><Value>X1</Value></KeyValue></keyList>
+              <ValidBetween><FromDate>2026-01-01</FromDate><ToDate>2026-12-31</ToDate></ValidBetween>
+            </Operator>
+          </organisations>
+          <vehicleTypes>
+            <VehicleType id="vt1" version="1">
+              <Name>Bus</Name>
+              <LowFloor>true</LowFloor>
+              <HasLiftOrRamp>true</HasLiftOrRamp>
+              <Length>12</Length>
+              <Capacities><TotalCapacity>80</TotalCapacity></Capacities>
+              <FuelType>diesel</FuelType>
+            </VehicleType>
+          </vehicleTypes>
+        </ResourceFrame>
+        <SiteFrame id="sf1" version="1">
+          <stopPlaces>
+            <StopPlace id="sp1" version="1" modification="new">
+              <keyList><KeyValue><Key>k</Key><Value>v</Value></KeyValue></keyList>
+              <Name lang="it">Bolzano</Name>
+              <ShortName>BZ</ShortName>
+              <PrivateCode>P1</PrivateCode>
+              <PublicCode>1</PublicCode>
+              <Centroid><Location><Longitude>11.35</Longitude><Latitude>46.49</Latitude></Location></Centroid>
+              <TopographicPlaceRef ref="tp1"/>
+              <TransportMode>bus</TransportMode>
+              <StopPlaceType>busStation</StopPlaceType>
+              <Description>Main station</Description>
+              <Weighting>preferredInterchange</Weighting>
+              <accessibilityAssessment id="aa1" version="1">
+                <MobilityImpairedAccess>true</MobilityImpairedAccess>
+                <limitations><AccessibilityLimitation><WheelchairAccess>true</WheelchairAccess></AccessibilityLimitation></limitations>
+              </accessibilityAssessment>
+              <alternativeNames>
+                <AlternativeName id="an1"><Name lang="de">Bozen</Name></AlternativeName>
+                <AlternativeName id="an2"><Name lang="en">Bolzano</Name></AlternativeName>
+              </alternativeNames>
+              <quays>
+                <Quay id="q1" version="1">
+                  <Name>Platform 1</Name>
+                  <PrivateCode>Q1</PrivateCode>
+                  <PublicCode>1A</PublicCode>
+                  <Centroid><Location><Longitude>11.351</Longitude><Latitude>46.491</Latitude></Location></Centroid>
+                  <QuayType>busStop</QuayType>
+                  <Covered>outdoors</Covered>
+                  <Lighting>wellLit</Lighting>
+                </Quay>
+              </quays>
+              <ValidBetween><FromDate>2026-01-01</FromDate></ValidBetween>
+            </StopPlace>
+          </stopPlaces>
+          <parkings>
+            <Parking id="pk1" version="1">
+              <Name>Garage</Name>
+              <PublicCode>G</PublicCode>
+              <Centroid><Location><Longitude>11.4</Longitude><Latitude>46.5</Latitude></Location></Centroid>
+              <ParkingType>parkAndRide</ParkingType>
+              <TotalCapacity>120</TotalCapacity>
+              <parkingProperties><ParkingProperties><ParkingVehicleTypes>car</ParkingVehicleTypes><Charging>none</Charging></ParkingProperties></parkingProperties>
+              <PricingUrl>https://garage.example</PricingUrl>
+            </Parking>
+          </parkings>
+        </SiteFrame>
+        <ServiceFrame id="svf1" version="1">
+          <directions><Direction id="d1" version="1"><DirectionType>outbound</DirectionType><Name>Out</Name></Direction></directions>
+          <routes>
+            <Route id="r1" version="1">
+              <Name>Route 1</Name>
+              <LineRef ref="l1"/>
+              <DirectionType>outbound</DirectionType>
+              <DirectionRef ref="d1"/>
+              <InverseRouteRef ref="r2"/>
+              <PrivateCode>RT</PrivateCode>
+              <pointsInSequence>
+                <PointOnRoute id="por1" order="1"><RoutePointRef ref="ssp1"/><OnwardRouteLinkRef ref="rl1"/><Distance>5</Distance></PointOnRoute>
+              </pointsInSequence>
+            </Route>
+          </routes>
+          <lines>
+            <Line id="l1" version="1" responsibilitySetRef="rs1">
+              <Name lang="it">Linea 1</Name>
+              <ShortName>1</ShortName>
+              <Description>Descr</Description>
+              <TransportMode>bus</TransportMode>
+              <TransportSubmode><BusSubmode>localBus</BusSubmode></TransportSubmode>
+              <Url>https://line.example</Url>
+              <PublicCode>1</PublicCode>
+              <PrivateCode>L1</PrivateCode>
+              <OperatorRef ref="op1" version="1"/>
+              <AuthorityRef ref="auth1"/>
+              <Monitored>true</Monitored>
+              <TypeOfLineRef ref="tol"/>
+              <Colour>FF0000</Colour>
+              <privateCodes><PrivateCode type="a">X</PrivateCode><PrivateCode type="b">Y</PrivateCode></privateCodes>
+              <keyList><KeyValue><Key>route_id</Key><Value>240</Value></KeyValue></keyList>
+              <BrandingRef ref="br1"/>
+            </Line>
+          </lines>
+          <destinationDisplays><DestinationDisplay id="dd1" version="1"><FrontText>Merano</FrontText><SideText>Meran</SideText><Name>dd</Name></DestinationDisplay></destinationDisplays>
+          <scheduledStopPoints>
+            <ScheduledStopPoint id="ssp1" version="1">
+              <Name lang="it">Fermata</Name>
+              <ShortName>F</ShortName>
+              <Location><Longitude>11.1</Longitude><Latitude>46.1</Latitude></Location>
+              <PublicCode>77</PublicCode>
+              <TimingPointStatus>timingPoint</TimingPointStatus>
+              <keyList><KeyValue><Key>x</Key><Value>y</Value></KeyValue></keyList>
+              <ValidBetween><FromDate>2026-01-01</FromDate></ValidBetween>
+            </ScheduledStopPoint>
+          </scheduledStopPoints>
+          <serviceLinks>
+            <ServiceLink id="sl1" version="1">
+              <Distance>403</Distance>
+              <gml:LineString gml:id="ls1"><gml:posList>11.1 46.1 11.2 46.2</gml:posList></gml:LineString>
+              <FromPointRef ref="ssp1"/><ToPointRef ref="ssp2"/>
+              <OperationalContext>x</OperationalContext>
+            </ServiceLink>
+          </serviceLinks>
+          <connections>
+            <SiteConnection id="c1" version="1">
+              <WalkTransferDuration><DefaultDuration>PT5M</DefaultDuration></WalkTransferDuration>
+              <BothWays>true</BothWays>
+              <From><StopPlaceRef ref="sp1"/></From>
+              <To><QuayRef ref="q1"/></To>
+              <Distance>40</Distance>
+            </SiteConnection>
+            <DefaultConnection id="c2" version="1"><DefaultDuration>PT3M</DefaultDuration></DefaultConnection>
+          </connections>
+          <stopAssignments>
+            <PassengerStopAssignment id="psa1" order="1">
+              <ScheduledStopPointRef ref="ssp1"/><StopPlaceRef ref="sp1"/><QuayRef ref="q1"/>
+              <Description>assign</Description>
+            </PassengerStopAssignment>
+          </stopAssignments>
+          <journeyPatterns>
+            <ServiceJourneyPattern id="jp1" version="1">
+              <Name>JP</Name>
+              <RouteRef ref="r1"/>
+              <DirectionType>outbound</DirectionType>
+              <pointsInSequence>
+                <StopPointInJourneyPattern id="spijp1" order="1">
+                  <ScheduledStopPointRef ref="ssp1"/>
+                  <ForAlighting>false</ForAlighting>
+                  <ForBoarding>true</ForBoarding>
+                  <DestinationDisplayRef ref="dd1"/>
+                  <RequestStop>false</RequestStop>
+                  <OnwardServiceLinkRef ref="sl1"/>
+                </StopPointInJourneyPattern>
+              </pointsInSequence>
+            </ServiceJourneyPattern>
+          </journeyPatterns>
+          <notices><Notice id="n1" version="1"><Text lang="it">Avviso</Text><PublicCode>N</PublicCode></Notice></notices>
+        </ServiceFrame>
+        <ServiceCalendarFrame id="scf1" version="1">
+          <ServiceCalendar id="sc1">
+            <FromDate>2026-01-01</FromDate><ToDate>2026-12-31</ToDate>
+            <dayTypes><DayType id="dt1" version="1"><Name>Weekday</Name><ShortName>WD</ShortName><Description>mon-fri</Description><PrivateCode>PC</PrivateCode><properties><PropertyOfDay><DaysOfWeek>Monday Tuesday</DaysOfWeek></PropertyOfDay></properties></DayType></dayTypes>
+            <operatingPeriods><UicOperatingPeriod id="uop1" version="1"><FromDate>2026-01-01</FromDate><ToDate>2026-01-03</ToDate><ValidDayBits>101</ValidDayBits><Name>p</Name></UicOperatingPeriod></operatingPeriods>
+            <dayTypeAssignments><DayTypeAssignment id="dta1" order="1"><OperatingPeriodRef ref="uop1"/><DayTypeRef ref="dt1"/><isAvailable>true</isAvailable></DayTypeAssignment></dayTypeAssignments>
+          </ServiceCalendar>
+        </ServiceCalendarFrame>
+        <TimetableFrame id="tf1" version="1">
+          <vehicleJourneys>
+            <ServiceJourney id="sj1" version="1">
+              <Name>SJ</Name>
+              <Distance>10</Distance>
+              <TransportMode>bus</TransportMode>
+              <TransportSubmode><BusSubmode>localBus</BusSubmode></TransportSubmode>
+              <DepartureTime>08:00:00</DepartureTime>
+              <dayTypes><DayTypeRef ref="dt1"/></dayTypes>
+              <ServiceJourneyPatternRef ref="jp1"/>
+              <VehicleTypeRef ref="vt1"/>
+              <OperatorRef ref="op1"/>
+              <LineRef ref="l1"/>
+              <trainNumbers><TrainNumberRef ref="tn1"/></trainNumbers>
+              <PrivateCode>SJ-77</PrivateCode>
+              <JourneyDuration>PT1H</JourneyDuration>
+              <noticeAssignments><NoticeAssignment id="na1"><NoticeRef ref="n1"/></NoticeAssignment></noticeAssignments>
+              <passingTimes>
+                <TimetabledPassingTime id="tpt1" version="1">
+                  <StopPointInJourneyPatternRef ref="spijp1" order="1"/>
+                  <ArrivalTime>08:00:00</ArrivalTime>
+                  <DepartureTime>08:01:00</DepartureTime>
+                  <DepartureDayOffset>1</DepartureDayOffset>
+                  <IsWaitTime>false</IsWaitTime>
+                  <noticeAssignments><NoticeAssignment id="na2"><NoticeRef ref="n1"/></NoticeAssignment></noticeAssignments>
+                </TimetabledPassingTime>
+              </passingTimes>
+            </ServiceJourney>
+          </vehicleJourneys>
+          <trainNumbers><TrainNumber id="tn1" version="1"><ForAdvertisement>1234</ForAdvertisement><Description>d</Description></TrainNumber></trainNumbers>
+        </TimetableFrame>
+        <GeneralFrame id="gf1" version="1">
+          <members>
+            <JourneyAccounting id="ja1" version="1">
+              <Name>ja</Name><Description>d</Description>
+              <AccountedObjectRef ref="sj1"/><OrganisationRef ref="op1"/><SupplyContractRef ref="sc"/>
+              <AccountingCode>c</AccountingCode><AccountingType>t</AccountingType>
+              <Partial>false</Partial><Distance>5</Distance><Duration>PT1H</Duration>
+              <Remarks>none</Remarks>
+            </JourneyAccounting>
+            <GroupOfOperators id="go1" version="1"><Name>g</Name><ShortName>G</ShortName><Description>d</Description><PrivateCode>PC</PrivateCode><Notes>n</Notes></GroupOfOperators>
+          </members>
+        </GeneralFrame>
+      </frames>
+    </CompositeFrame>
+  </dataObjects>
+</PublicationDelivery>

@@ -25,6 +25,15 @@ func WithTypes(accepts func(entityType string) bool) ParseOption {
 	return func(d *Decoder) { d.accepts = accepts }
 }
 
+// WithAllFields makes entity parsers keep, in Entity.Fields, every simple leaf
+// child element they have no explicit field for. See CaptureChild for the key
+// rules. It is off by default because it grows Fields, which matters for
+// high-volume entities such as TimetabledPassingTime; with it off, output is
+// exactly what the parsers always produced.
+func WithAllFields() ParseOption {
+	return func(d *Decoder) { d.allFields = true }
+}
+
 // Parse reads a NeTEx XML from r, using the given profile to drive parsing and
 // emitting entities.
 //

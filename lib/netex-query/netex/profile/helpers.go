@@ -299,3 +299,15 @@ func axisLabels(start xml.StartElement) string {
 	}
 	return getAttr(start, "axisLabel")
 }
+
+// skipOrCapture handles a child element an entity parser has no case for:
+// skipped by default, captured into fields under WithAllFields. A keyList is
+// read as "key:*" fields like in the parsers that model it. The error is
+// dropped like skipElement's; the decoder reports it on the next token.
+func skipOrCapture(decoder *netex.Decoder, start xml.StartElement, fields map[string]string) {
+	if decoder.AllFields() && start.Name.Local == "keyList" {
+		parseKeyList(decoder, fields)
+		return
+	}
+	decoder.CaptureChild(start, fields)
+}

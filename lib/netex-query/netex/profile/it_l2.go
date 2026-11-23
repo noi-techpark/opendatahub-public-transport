@@ -173,7 +173,7 @@ func parseDayTypeL2(decoder *netex.Decoder, start xml.StartElement, emit netex.E
 			case "PrivateCode":
 				fields["private_code"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "DayType" {
@@ -224,7 +224,7 @@ func parseOperatorL2(decoder *netex.Decoder, start xml.StartElement, emit netex.
 			case "keyList":
 				parseKeyList(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "Operator" {
@@ -268,7 +268,7 @@ func parseVehicleTypeL2(decoder *netex.Decoder, start xml.StartElement, emit net
 			case "EuroClass":
 				fields["euro_class"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "VehicleType" {
@@ -319,7 +319,7 @@ func parseJourneyAccounting(decoder *netex.Decoder, start xml.StartElement, emit
 			case "Duration":
 				fields["duration"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "JourneyAccounting" {
@@ -353,7 +353,7 @@ func parseGroupOfOperators(decoder *netex.Decoder, start xml.StartElement, emit 
 			case "PrivateCode":
 				fields["private_code"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "GroupOfOperators" {

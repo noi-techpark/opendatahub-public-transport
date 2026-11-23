@@ -49,7 +49,7 @@ func parseOrganisation(decoder *netex.Decoder, start xml.StartElement, entityTyp
 			case "keyList":
 				parseKeyList(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == start.Name.Local {
@@ -82,7 +82,7 @@ func parseVehicleType(decoder *netex.Decoder, start xml.StartElement, emit netex
 			case "Length":
 				fields["length"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "VehicleType" {
@@ -139,7 +139,7 @@ func parseStopPlace(decoder *netex.Decoder, start xml.StartElement, emit netex.E
 			case "keyList":
 				parseKeyList(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "StopPlace" {
@@ -226,7 +226,7 @@ func parseQuay(decoder *netex.Decoder, start xml.StartElement, stopPlaceID strin
 			case "keyList":
 				parseKeyList(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "Quay" {
@@ -262,7 +262,7 @@ func parseScheduledStopPoint(decoder *netex.Decoder, start xml.StartElement, emi
 			case "ValidBetween":
 				parseValidBetween(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "ScheduledStopPoint" {
@@ -313,7 +313,7 @@ func parseDirection(decoder *netex.Decoder, start xml.StartElement, emit netex.E
 			case "DirectionType":
 				fields["direction_type"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "Direction" {
@@ -363,7 +363,7 @@ func parseRoute(decoder *netex.Decoder, start xml.StartElement, emit netex.Entit
 			case "ValidBetween":
 				parseValidBetween(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "Route" {
@@ -410,7 +410,7 @@ func parsePointOnRoute(decoder *netex.Decoder, start xml.StartElement, routeID s
 				fields["scheduled_stop_point_ref"] = getAttr(t, "ref")
 				skipElement(decoder)
 			} else {
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "PointOnRoute" {
@@ -467,7 +467,7 @@ func parseLine(decoder *netex.Decoder, start xml.StartElement, emit netex.Entity
 			case "keyList":
 				parseKeyList(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "Line" || t.Name.Local == "FlexibleLine" {
@@ -496,7 +496,7 @@ func parseDestinationDisplay(decoder *netex.Decoder, start xml.StartElement, emi
 			case "FrontText":
 				fields["front_text"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "DestinationDisplay" {
@@ -536,7 +536,7 @@ func parseServiceJourneyPattern(decoder *netex.Decoder, start xml.StartElement, 
 			case "ValidBetween":
 				parseValidBetween(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "ServiceJourneyPattern" {
@@ -593,7 +593,7 @@ func parseStopPointInJP(decoder *netex.Decoder, start xml.StartElement, patternI
 			case "RequestStop":
 				fields["request_stop"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "StopPointInJourneyPattern" {
@@ -630,7 +630,7 @@ func parseServiceLink(decoder *netex.Decoder, start xml.StartElement, emit netex
 			case "projections":
 				parseProjections(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "ServiceLink" {
@@ -665,7 +665,7 @@ func parseSiteConnection(decoder *netex.Decoder, start xml.StartElement, emit ne
 			case "To":
 				parseConnectionEnd(decoder, "to_", fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == start.Name.Local {
@@ -740,7 +740,7 @@ func parseNotice(decoder *netex.Decoder, start xml.StartElement, emit netex.Enti
 				fields["text_lang"] = getAttr(t, "lang")
 				fields["text"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "Notice" {
@@ -774,7 +774,7 @@ func parsePassengerStopAssignment(decoder *netex.Decoder, start xml.StartElement
 				fields["quay_ref"] = getAttr(t, "ref")
 				skipElement(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "PassengerStopAssignment" {
@@ -804,7 +804,7 @@ func parseDayType(decoder *netex.Decoder, start xml.StartElement, emit netex.Ent
 				fields["name_lang"] = getAttr(t, "lang")
 				fields["name"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "DayType" {
@@ -835,7 +835,7 @@ func parseUicOperatingPeriod(decoder *netex.Decoder, start xml.StartElement, emi
 			case "ValidDayBits":
 				fields["valid_day_bits"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "UicOperatingPeriod" {
@@ -866,7 +866,7 @@ func parseDayTypeAssignment(decoder *netex.Decoder, start xml.StartElement, emit
 				fields["day_type_ref"] = getAttr(t, "ref")
 				skipElement(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "DayTypeAssignment" {
@@ -932,7 +932,7 @@ func parseServiceJourney(decoder *netex.Decoder, start xml.StartElement, emit ne
 			case "ValidBetween":
 				parseValidBetween(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "ServiceJourney" {
@@ -1033,7 +1033,7 @@ func parseTimetabledPassingTime(decoder *netex.Decoder, start xml.StartElement, 
 			case "DepartureDayOffset":
 				fields["departure_day_offset"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "TimetabledPassingTime" {
@@ -1060,7 +1060,7 @@ func parseTrainNumber(decoder *netex.Decoder, start xml.StartElement, emit netex
 			case "ForAdvertisement":
 				fields["for_advertisement"] = readText(decoder)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "TrainNumber" {
@@ -1144,7 +1144,7 @@ func parseParking(decoder *netex.Decoder, start xml.StartElement, emit netex.Ent
 			case "keyList":
 				parseKeyList(decoder, fields)
 			default:
-				skipElement(decoder)
+				skipOrCapture(decoder, t, fields)
 			}
 		case xml.EndElement:
 			if t.Name.Local == "Parking" {
