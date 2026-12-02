@@ -49,7 +49,12 @@ func (fm *FeedMessage) Serialize(format Format) ([]byte, error) {
 	switch format {
 	case FormatJSON:
 		type Alias FeedMessage
-		return json.MarshalIndent((*Alias)(fm), "", "  ")
+		out := *fm
+		// A feed with no entities must read "entity": [], not null.
+		if out.Entity == nil {
+			out.Entity = []FeedEntity{}
+		}
+		return json.MarshalIndent((*Alias)(&out), "", "  ")
 	case FormatProtobuf:
 		return serializeProtobuf(fm)
 	default:
