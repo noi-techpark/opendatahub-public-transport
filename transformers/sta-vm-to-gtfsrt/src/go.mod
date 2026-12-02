@@ -5,7 +5,7 @@ go 1.25.5
 require (
 	github.com/noi-techpark/opendatahub-go-sdk/ingest v1.0.8
 	github.com/noi-techpark/opendatahub-go-sdk/tel v1.0.0
-	github.com/noi-techpark/opendatahub-public-transport/lib v0.1.5
+	github.com/noi-techpark/opendatahub-public-transport/lib v0.1.8
 	go.opentelemetry.io/otel/trace v1.35.0
 )
 
